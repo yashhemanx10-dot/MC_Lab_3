@@ -26,9 +26,8 @@ volatile uint8_t  new_data        = 0;       // 1 = fresh measurement available
 volatile uint32_t bar_delay_ticks = 16000;   // delay before the LED bar (set by main)
 volatile uint8_t  led_state       = 0;       // 0 = waiting to switch on, 1 = on
 
-/* ------------------------------------------------------------------
- * GPIO: Port D (ultrasonic) with interrupt on PD1 (echo)
- * ------------------------------------------------------------------ */
+
+// GPIO: Port D (ultrasonic) with interrupt on PD1 (echo) //
 void gpio_init(void)
 {
     SYSCTL_RCGCGPIO_R |= (1<<3);                       // clock Port D
