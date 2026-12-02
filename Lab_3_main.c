@@ -111,7 +111,7 @@ void ledtimer_init(void)
 }
 
 
- // ISRs (short, no printf, no function calls) //
+ // ISRs //
  
 void Timer1A_Handler(void)                             // every 60 ms
 {
@@ -157,9 +157,9 @@ void Timer3A_Handler(void)
     }
 }
 
-/* ------------------------------------------------------------------
- * main: slow work only (maths + printf)
- * ------------------------------------------------------------------ */
+
+// main: //
+
 int main(void)
 {
     gpio_init();
