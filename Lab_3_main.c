@@ -173,10 +173,11 @@ int main(void)
         if (new_data)
         {
             new_data = 0;
-            uint32_t mm = (echo_ticks / 16) * 330 / 2000;   // one-way distance in mm
-            if (mm > 1000) mm = 1000;                        // cap at 1 m for the display
-            bar_delay_ticks = mm * 640 + 16;                 // 1 mm = 40 us = 640 ticks
-            printf("Distance: %3d.%d cm\n", (int)(mm/10), (int)(mm%10));
+            uint32_t mm = (echo_ticks / 16) * 330 / 2000;   // distance in mm
+            if (mm > 500) mm = 500;                         // cap at 50 cm
+
+            bar_delay_ticks = mm * 1600 + 16;                  // 1 mm = 40 us = 640 ticks
+            //printf("Distance: %3d.%d cm\n", (int)(mm/10), (int)(mm%10));
         }
     }
 }
